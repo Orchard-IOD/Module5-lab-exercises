@@ -1,0 +1,31 @@
+{
+  "name": "module5",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "server1": "nodemon exercise1/server1/index.js",
+    "server2": "nodemon exercise1/server2/index.js",
+    "server3": "nodemon exercise1/server3/index.js",
+    "exercise1": "concurrently --kill-others-on-fail \"npm run server1\" \"npm run server2\" \"npm run server3\"",
+    "exercise2": "nodemon exercise2/index.js",
+    "exercise3": "nodemon exercise3/index.js",
+    "exercise4": "nodemon exercise4/index.js",
+    "exercise5": "nodemon exercise5/index.js",
+    "exercise6": "nodemon exercise6/index.js",
+    "exercise7-8a": "nodemon exercise7-8a/index.js",
+    "dev": "nodemon exercise8b/index.js"
+  },
+  "author": "orchard",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "concurrently": "^9.2.1",
+    "express": "^5.1.0",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

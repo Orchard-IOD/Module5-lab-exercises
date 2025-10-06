@@ -1,0 +1,119 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Orchard Calculator Project",
+    "description": "Orchard Calc API",
+    "license": { "name": "MIT", "url": "https://opensource.org/licenses/MIT" }
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    { "name": "Calculator", "description": "API for Calculus in the system" }
+  ],
+  "schemes": ["http"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/calc/add": {
+        "get": {
+            "tags": [
+                "Addition Service"
+            ],
+            "summary": "Add 2 numbers",
+            "parameters": [
+                {
+                    "name": "num1",
+                    "in": "query",
+                    "description": "First query number"
+                },
+                {
+                    "name": "num2",
+                    "in": "query",
+                    "description": "Second query number"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "This service allows you to add 2 numbers together"
+                }
+            }
+        }
+    },
+    "/calc/sub": {
+        "get": {
+            "tags": [
+                "Subtraction Service"
+            ],
+            "summary": "Subtract one number from another number",
+            "parameters": [
+                {
+                    "name": "num1",
+                    "in": "query",
+                    "description": "First query number"
+                },
+                {
+                    "name": "num2",
+                    "in": "query",
+                    "description": "Second query number"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "This service allows you to subtract one number from another"
+                }
+            }
+        }
+    },
+    "/calc/div": {
+        "get": {
+            "tags": [
+                "Division Service"
+            ],
+            "summary": "Divide one number by another number",
+            "parameters": [
+                {
+                    "name": "num1",
+                    "in": "query",
+                    "description": "First query number"
+                },
+                {
+                    "name": "num2",
+                    "in": "query",
+                    "description": "Second query number"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "This service allows you to divide one number by another"
+                }
+            }
+        }
+    },
+    "/calc/mult": {
+        "get": {
+            "tags": [
+                "Multiplication Service"
+            ],
+            "summary": "Multiply one number by another number",
+            "parameters": [
+                {
+                    "name": "num1",
+                    "in": "query",
+                    "description": "First query number"
+                },
+                {
+                    "name": "num2",
+                    "in": "query",
+                    "description": "Second query number"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "This service allows you to multiply one number by another"
+                }
+            }
+        }
+    }
+  }
+}

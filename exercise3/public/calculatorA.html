@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator Exercise 3</title>
+  </head>
+  <body>
+    <div>
+      <h1>Calculator</h1>
+      <div>
+        <label>Enter number
+            <input type="number" name="num1" id="num1"/>
+        </label>
+      </div>
+      <div>
+        <label>Choose operator
+            <select name="operator" id="operator">
+                <option value="addition">+</option>
+                <option value="subtraction">-</option>
+                <option value="division">/</option>
+                <option value="multiplication">*</option>
+            </select>
+        </label>
+      </div>
+      <div>
+        <label>Enter number
+            <input type="number" name="num2" id="num2"/>
+        </label>
+      </div>
+    </div>
+      <p>
+        <span id="result"></span>
+      </p>
+      <button onclick="handleCalc()">Result</button>
+    </div>
+
+    <!-- script -->
+    <script>
+      
+      const handleCalc = () => {
+        const num1 = document.getElementById('num1').value; 
+        const num2 = document.getElementById('num2').value;
+        const operator = document.getElementById('operator').value; 
+
+        switch (operator) {
+            case 'addition':
+                fetch(`/calculator/addition?num1=${num1}&num2=${num2}`)
+                    .then((response) => response.json())
+                    .then((data) => {
+                        document.getElementById("result").innerHTML = `${num1} + ${num2} = ${data.result}`;
+                    }); 
+                break;
+
+            case 'subtraction':
+                fetch(`/calculator/subtraction?num1=${num1}&num2=${num2}`)
+                    .then((response) => response.json())
+                    .then((data) => {
+                        document.getElementById("result").innerHTML = `${num1} - ${num2} = ${data.result}`;
+                    }); 
+                break;
+
+            case 'division':
+                fetch(`/calculator/division?num1=${num1}&num2=${num2}`)
+                    .then((response) => response.json())
+                    .then((data) => {
+                        document.getElementById("result").innerHTML = `${num1} / ${num2} = ${data.result}`;
+                    }); 
+                break;
+
+            case 'multiplication':
+                fetch(`/calculator/multiplication?num1=${num1}&num2=${num2}`)
+                    .then((response) => response.json())
+                    .then((data) => {
+                        document.getElementById("result").innerHTML = `${num1} * ${num2} = ${data.result}`;
+                    });
+                break;
+        
+            default:
+                break;
+        }
+        console.log(num1, num2, operator);
+      };
+    </script>
+  </body>
+</html>
+

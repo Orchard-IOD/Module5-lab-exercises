@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator Exercise 3</title>
+  </head>
+  <body>
+    <div>
+      <h1>Calculator</h1>
+      <div>
+        <label>Enter number
+            <input type="number" name="num1" id="num1"/>
+        </label>
+      </div>
+      <div>
+        <label>Choose operator
+            <select name="operator" id="operator">
+                <option value="addition">+</option>
+                <option value="subtraction">-</option>
+                <option value="division">/</option>
+                <option value="multiplication">*</option>
+            </select>
+        </label>
+      </div>
+      <div>
+        <label>Enter number
+            <input type="number" name="num2" id="num2"/>
+        </label>
+      </div>
+    </div>
+      <p>
+        <span id="result"></span>
+      </p>
+      <button onclick="handleCalc()">Result</button>
+    </div>
+
+    <!-- script -->
+    <script src="./js/calculator.js"></script>
+  </body>
+</html>
+
